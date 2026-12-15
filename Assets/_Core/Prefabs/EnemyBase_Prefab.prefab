@@ -201,6 +201,10 @@ MonoBehaviour:
   maxHealth: 100
   armor: 0
   damagePopupPrefab: {fileID: 8336546267491661475, guid: 2a3bab496c7a0524eb868ef14d8b5d10, type: 3}
+  spriteRenderer: {fileID: 7663197272012781215}
+  shieldMaterialTemplate: {fileID: 0}
+  defaultShieldOutlineColor: {r: 0.2, g: 0.6, b: 1, a: 1}
+  defaultShieldTintColor: {r: 0.2, g: 0.6, b: 1, a: 0.3}
   data: {fileID: 0}
   animator: {fileID: 5209323206620459747}
   hasDeathAnimation: 0
