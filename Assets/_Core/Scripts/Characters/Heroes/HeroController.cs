@@ -72,8 +72,10 @@ namespace HexaBit.Core {
             CurrentSpeed = currentSpeed;
 
             OnHealthChanged += UpdateHealthBar;
+            OnShieldChanged += UpdateShieldBar;
 
             RefreshStats();
+            UpdateShieldBar();
         }
 
         // --- Movement ---
@@ -120,6 +122,12 @@ namespace HexaBit.Core {
         private void UpdateHealthBar() {
             if (hpSlider != null) {
                 hpSlider.value = (float)currentHealth / maxHealth;
+            }
+        }
+
+        private void UpdateShieldBar() {
+            if (hpSlider != null) {
+                hpSlider.UpdateShieldBar(currentShield, GetMaxShield());
             }
         }
 

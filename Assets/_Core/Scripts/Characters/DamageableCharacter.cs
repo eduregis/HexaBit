@@ -11,6 +11,7 @@ namespace HexaBit.Core {
         [SerializeField] protected GameObject damagePopupPrefab;
 
         protected int currentHealth;
+        protected int currentShield = 0;
         protected SpriteRenderer spriteRenderer;
         protected Color originalColor;
 
@@ -21,6 +22,11 @@ namespace HexaBit.Core {
         protected int dissolveAmountID;
 
         public System.Action OnHealthChanged;
+        public System.Action OnShieldChanged;
+
+        public int GetCurrentHealth() => currentHealth;
+        public int GetCurrentShield() => currentShield;
+        public int GetMaxShield() => maxHealth; // Shield cap = current max HP
 
         protected virtual void Awake() {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -46,10 +52,34 @@ namespace HexaBit.Core {
             currentHealth = maxHealth;
         }
 
+        /// <summary>
+        /// Adds shield up to the current max HP cap. Excess is discarded.
+        /// </summary>
+        public virtual void AddShield(int amount) {
+            if (amount <= 0) return;
+            int cap = GetMaxShield();
+            currentShield = Mathf.Min(currentShield + amount, cap);
+            OnShieldChanged?.Invoke();
+            Debug.Log($"{gameObject.name} gained shield. Shield: {currentShield}/{cap}");
+        }
+
         public virtual void TakeDamage(float damage, Color? popupColor = null) {
             float effectiveDamage = damage * DamageMultiplier;
             int finalDamage = (int)Mathf.Max(1, effectiveDamage - armor);
-            currentHealth -= finalDamage;
+
+            // Shield absorbs damage first
+            int shieldAbsorbed = 0;
+            if (currentShield > 0) {
+                shieldAbsorbed = Mathf.Min(currentShield, finalDamage);
+                currentShield -= shieldAbsorbed;
+                finalDamage -= shieldAbsorbed;
+                OnShieldChanged?.Invoke();
+            }
+
+            // Remaining damage goes to HP
+            if (finalDamage > 0) {
+                currentHealth -= finalDamage;
+            }
 
             // Flash Effect
             if (runtimeMaterial != null) {
@@ -60,7 +90,8 @@ namespace HexaBit.Core {
             // Animate taking damage (for Animator based characters)
             AnimateTakingDamage();
 
-            if (damagePopupPrefab != null) {
+            // Only show popup if HP actually lost health
+            if (finalDamage > 0 && damagePopupPrefab != null) {
                 GameObject popup = Instantiate(damagePopupPrefab, transform.position + Vector3.up * 0.5f, Quaternion.identity, transform.parent);
                 DamagePopup popupScript = popup.GetComponent<DamagePopup>();
                 if (popupScript != null) {
@@ -68,7 +99,7 @@ namespace HexaBit.Core {
                 }
             }
 
-            Debug.Log($"{gameObject.name} took {finalDamage} damage. Health: {currentHealth}/{maxHealth}");
+            Debug.Log($"{gameObject.name} took {finalDamage} HP damage (shield absorbed {shieldAbsorbed}). HP: {currentHealth}/{maxHealth}, Shield: {currentShield}/{GetMaxShield()}");
             OnHealthChanged?.Invoke();
 
             if (currentHealth <= 0) {

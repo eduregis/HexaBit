@@ -8,6 +8,12 @@ namespace HexaBit.Core {
         [SerializeField] private Color colorYellow = Color.yellow;
         [SerializeField] private Color colorRed = Color.red;
 
+        [Header("Shield Bar")]
+        [Tooltip("Second slider displayed above the HP bar. Only visible when shield > 0.")]
+        [SerializeField] private Slider shieldSlider;
+        [Tooltip("Optional fill image color for the shield bar.")]
+        [SerializeField] private Color shieldColor = new Color(0.2f, 1f, 1f, 1f);
+
         protected override void OnEnable() {
             base.OnEnable();
             // Add listener to auto-update color whenever the slider value changes
@@ -46,6 +52,30 @@ namespace HexaBit.Core {
                 Image fillImage = fillRect.GetComponent<Image>();
                 if (fillImage != null) {
                     fillImage.color = newColor;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Updates the shield bar. Called by HeroController when shield changes.
+        /// </summary>
+        public void UpdateShieldBar(int currentShield, int maxShield) {
+            if (shieldSlider == null) return;
+
+            bool hasShield = currentShield > 0;
+            if (shieldSlider.gameObject.activeSelf != hasShield) {
+                shieldSlider.gameObject.SetActive(hasShield);
+            }
+
+            if (hasShield && maxShield > 0) {
+                shieldSlider.value = (float)currentShield / maxShield;
+            }
+
+            // Optional: apply shield color to fill image
+            if (shieldSlider.fillRect != null) {
+                Image fillImage = shieldSlider.fillRect.GetComponent<Image>();
+                if (fillImage != null) {
+                    fillImage.color = shieldColor;
                 }
             }
         }

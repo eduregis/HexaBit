@@ -32,6 +32,7 @@ namespace HexaBit.Core {
         [Header("Prefabs")]
         [SerializeField] private GameObject defaultXPDropPrefab;
         [SerializeField] private GameObject healthPickupPrefab;
+        [SerializeField] private GameObject shieldPickupPrefab;
 
         [Header("Health Drop Settings")]
         [Tooltip("Chance (0 to 1) that a normal enemy drops a health pickup instead of XP.")]
@@ -107,6 +108,16 @@ namespace HexaBit.Core {
             activeDrops.Add(pickup);
         }
 
+        public void SpawnShieldPickup(Vector3 position) {
+            if (shieldPickupPrefab == null) return;
+            if (activeDrops.Count >= maxActiveDrops) return;
+
+            ShieldPickup pickup = GetFromPool(shieldPickupPrefab) as ShieldPickup;
+            pickup.transform.position = position;
+            pickup.Setup();
+            activeDrops.Add(pickup);
+        }
+
         public void ReturnPickupToPool(PickupBase pickup) {
             if (pickup == null) return;
 
@@ -119,6 +130,8 @@ namespace HexaBit.Core {
                 EnqueueToPool(defaultXPDropPrefab, pickup);
             } else if (pickup is HealthPickup && healthPickupPrefab != null) {
                 EnqueueToPool(healthPickupPrefab, pickup);
+            } else if (pickup is ShieldPickup && shieldPickupPrefab != null) {
+                EnqueueToPool(shieldPickupPrefab, pickup);
             } else {
                 Destroy(pickup.gameObject);
             }
