@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: HexaBit.Core::HexaBit.Core.SceneObject
   <SceneData>k__BackingField:
     Scene:
-      sceneName: GameplayScene
-      sceneGUID: 8c9cfa26abfee488c85f1582747f6a02
+      sceneName: CharacterSelectScene
+      sceneGUID: be0d840cec100b247808c6c594fc84ed

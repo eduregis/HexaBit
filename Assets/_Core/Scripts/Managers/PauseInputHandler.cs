@@ -37,7 +37,7 @@ namespace HexaBit.Core {
 
         private void OnPausePerformed(InputAction.CallbackContext context) {
             // Block pause input if the Restart menu is open
-            if (FindFirstObjectByType<RestartUIManager>() != null) return;
+            if (FindFirstObjectByType<GameOverUIManager>() != null) return;
 
             PauseUIManager pauseMenu = FindFirstObjectByType<PauseUIManager>();
 

@@ -51,7 +51,7 @@ namespace HexaBit.Core {
 
         // References to the dynamically instantiated UI panels
         private PauseUIManager currentPauseInstance;
-        private RestartUIManager currentRestartInstance;
+        private GameOverUIManager currentRestartInstance;
 
         public int CurrentXP => currentXP;
         public int CurrentLevel => currentLevel;
@@ -88,7 +88,6 @@ namespace HexaBit.Core {
                 return;
             }
             Instance = this;
-            DontDestroyOnLoad(gameObject);
 
             // Cache the UI Input Module from the scene's EventSystem
             CacheUIModule();
@@ -233,7 +232,7 @@ namespace HexaBit.Core {
 
             if (restartPanelPrefab != null) {
                 GameObject restartObj = Instantiate(restartPanelPrefab);
-                currentRestartInstance = restartObj.GetComponent<RestartUIManager>();
+                currentRestartInstance = restartObj.GetComponent<GameOverUIManager>();
             }
         }
 

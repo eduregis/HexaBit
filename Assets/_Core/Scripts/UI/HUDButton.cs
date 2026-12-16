@@ -21,7 +21,7 @@ namespace HexaBit.Core {
         /// </summary>
         public void SetSelected(bool isSelected) {
             if (selectionGlow != null) {
-                OnFocusEvent?.Invoke();
+                if (isSelected) OnFocusEvent?.Invoke();
                 selectionGlow.gameObject.SetActive(isSelected);
             }
         }
