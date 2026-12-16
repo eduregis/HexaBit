@@ -693,6 +693,38 @@ PrefabInstance:
       propertyPath: m_Navigation.m_SelectOnRight
       value: 
       objectReference: {fileID: 6740188192377645863}
+    - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7874617825938655623, guid: e0dc98adcbadb884c9691a8cd1a2fe01, type: 3}
+    - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: HexaBit.Core.NavigationCoordinator, HexaBit.Core
+      objectReference: {fileID: 0}
+    - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: 3af2142bfe92f6444b2dad559a3d4e1b, type: 2}
+    - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: HexaBit.Core.SceneObject, HexaBit.Core
+      objectReference: {fileID: 0}
     - target: {fileID: 7119825801276340201, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_StringReference.m_TableEntryReference.m_KeyId
       value: 14304369791750144
