@@ -22,6 +22,13 @@ public class HeroDataEditor : Editor {
         // Exibe o ícone do herói
         data.icon = (Sprite)EditorGUILayout.ObjectField("Icon", data.icon, typeof(Sprite), false);
 
+        // Retrato exibido na tela de seleção (aba Portrait)
+        data.portrait = (Sprite)EditorGUILayout.ObjectField("Portrait", data.portrait, typeof(Sprite), false);
+
+        // Flavor text localizável
+        SerializedProperty flavorTextProp = serializedObject.FindProperty("flavorText");
+        EditorGUILayout.PropertyField(flavorTextProp, new GUIContent("Flavor Text"));
+
         EditorGUILayout.Space(10);
 
         // ---- SECTION: Level Up Visuals ----

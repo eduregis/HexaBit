@@ -16,6 +16,7 @@ namespace HexaBit.Core {
         [SerializeField] private CharacterSelectButton characterSelectButtonPrefab;
         [SerializeField] private TMP_Text selectedHeroNameText;
         [SerializeField] private HUDButton confirmButton;
+        [SerializeField] private CharacterSelectDetailsUI detailsUI;
 
         [Header("Navigation")]
         [SerializeField] private SceneObject gameplayScene;
@@ -42,15 +43,11 @@ namespace HexaBit.Core {
                 if (confirmButton.button != null) {
                     confirmButton.button.onClick.RemoveAllListeners();
                     confirmButton.button.onClick.AddListener(ConfirmSelection);
-
-                    // Prevent navigation from leaving the confirm button back into the honeycomb
-                    var nav = confirmButton.button.navigation;
-                    nav.mode = Navigation.Mode.None;
-                    confirmButton.button.navigation = nav;
                 }
-
-                confirmButton.SetSelected(false);
             }
+
+            // Start with hero group active
+            SetGroupNavigation(true);
         }
 
         private void Update() {
@@ -123,13 +120,12 @@ namespace HexaBit.Core {
                 selectedHeroNameText.text = hero != null ? hero.heroName : string.Empty;
             }
 
-            foreach (var btn in spawnedButtons) {
-                btn.SetSelected(btn.HeroData == hero);
+            if (detailsUI != null) {
+                detailsUI.SetHero(hero);
             }
 
-            // While focusing a hero, the confirm button should not be glowing
-            if (confirmButton != null) {
-                confirmButton.SetSelected(false);
+            foreach (var btn in spawnedButtons) {
+                btn.SetSelected(btn.HeroData == hero);
             }
         }
 
@@ -141,26 +137,25 @@ namespace HexaBit.Core {
         private void FocusConfirmButton() {
             isConfirmFocused = true;
 
+            // Switch navigation groups: disable hero buttons, enable confirm + tabs
+            SetGroupNavigation(false);
+
             // Turn off glow on the hero buttons
             foreach (var btn in spawnedButtons) {
                 btn.SetSelected(false);
             }
 
-            if (confirmButton != null) {
-                confirmButton.SetSelected(true);
-
-                if (EventSystem.current != null && confirmButton.button != null) {
-                    EventSystem.current.SetSelectedGameObject(confirmButton.button.gameObject);
-                }
+            if (confirmButton != null && EventSystem.current != null && confirmButton.button != null) {
+                EventSystem.current.SetSelectedGameObject(confirmButton.button.gameObject);
+                // OnSelect on HUDButton will turn the glow on
             }
         }
 
         private void ReturnToHeroSelection() {
             isConfirmFocused = false;
 
-            if (confirmButton != null) {
-                confirmButton.SetSelected(false);
-            }
+            // Switch navigation groups back: enable hero buttons, disable confirm + tabs
+            SetGroupNavigation(true);
 
             if (EventSystem.current != null) {
                 EventSystem.current.SetSelectedGameObject(null);
@@ -174,6 +169,105 @@ namespace HexaBit.Core {
                 EventSystem.current.SetSelectedGameObject(target.Button.gameObject);
                 HandleHeroFocused(target.HeroData);
             }
+        }
+
+        /// <summary>
+        /// Enables automatic navigation on one group and disables it on the other.
+        /// </summary>
+        private void SetGroupNavigation(bool heroGroupActive) {
+            // Hero buttons
+            foreach (var btn in spawnedButtons) {
+                if (btn == null || btn.Button == null) continue;
+                var nav = btn.Button.navigation;
+                nav.mode = heroGroupActive ? Navigation.Mode.Automatic : Navigation.Mode.None;
+                btn.Button.navigation = nav;
+            }
+
+            // Confirm button + tabs
+            if (heroGroupActive) {
+                // Disable the confirm group while the honeycomb is active
+                SetNavigationMode(confirmButton != null ? confirmButton.button : null, Navigation.Mode.None);
+
+                if (detailsUI != null) {
+                    SetNavigationMode(detailsUI.PortraitTabButton, Navigation.Mode.None);
+                    SetNavigationMode(detailsUI.StatsTabButton, Navigation.Mode.None);
+                    SetNavigationMode(detailsUI.InfoTabButton, Navigation.Mode.None);
+                }
+            } else {
+                // Enable the confirm group with explicit navigation so CONFIRM <-> Tabs works
+                SetupConfirmGroupNavigation();
+            }
+        }
+
+        private void SetupConfirmGroupNavigation() {
+            Button confirmBtn = confirmButton != null ? confirmButton.button : null;
+            Button portraitTab = detailsUI != null ? detailsUI.PortraitTabButton : null;
+            Button statsTab = detailsUI != null ? detailsUI.StatsTabButton : null;
+            Button infoTab = detailsUI != null ? detailsUI.InfoTabButton : null;
+
+            // Confirm button: Up goes to the currently active tab (or Portrait by default)
+            if (confirmBtn != null) {
+                var nav = new Navigation {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = GetActiveTabButton(portraitTab, statsTab, infoTab) ?? portraitTab,
+                    selectOnDown = null,
+                    selectOnLeft = null,
+                    selectOnRight = null
+                };
+                confirmBtn.navigation = nav;
+            }
+
+            // Tabs: horizontal navigation between tabs + Down goes to Confirm
+            if (portraitTab != null) {
+                var nav = new Navigation {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = null,
+                    selectOnDown = confirmBtn,
+                    selectOnLeft = null,
+                    selectOnRight = statsTab
+                };
+                portraitTab.navigation = nav;
+            }
+
+            if (statsTab != null) {
+                var nav = new Navigation {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = null,
+                    selectOnDown = confirmBtn,
+                    selectOnLeft = portraitTab,
+                    selectOnRight = infoTab
+                };
+                statsTab.navigation = nav;
+            }
+
+            if (infoTab != null) {
+                var nav = new Navigation {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = null,
+                    selectOnDown = confirmBtn,
+                    selectOnLeft = statsTab,
+                    selectOnRight = null
+                };
+                infoTab.navigation = nav;
+            }
+        }
+
+        private Button GetActiveTabButton(Button portraitTab, Button statsTab, Button infoTab) {
+            if (detailsUI == null) return portraitTab;
+
+            switch (detailsUI.CurrentTabIndex) {
+                case 0: return portraitTab;
+                case 1: return statsTab;
+                case 2: return infoTab;
+                default: return portraitTab;
+            }
+        }
+
+        private void SetNavigationMode(Button button, Navigation.Mode mode) {
+            if (button == null) return;
+            var nav = button.navigation;
+            nav.mode = mode;
+            button.navigation = nav;
         }
 
         public void ConfirmSelection() {

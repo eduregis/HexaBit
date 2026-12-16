@@ -23,9 +23,6 @@ namespace HexaBit.Core {
             if (button == null) button = GetComponent<Button>();
             if (button != null) {
                 button.onClick.AddListener(HandleClick);
-                var nav = button.navigation;
-                nav.mode = Navigation.Mode.Automatic;
-                button.navigation = nav;
             }
         }
 
@@ -42,11 +39,13 @@ namespace HexaBit.Core {
             }
         }
 
+        // Called by EventSystem when navigated to
         public void OnSelect(BaseEventData eventData) {
             SetSelected(true);
             OnHeroFocused?.Invoke(heroData);
         }
 
+        // Called by EventSystem when navigating away
         public void OnDeselect(BaseEventData eventData) {
             SetSelected(false);
         }
