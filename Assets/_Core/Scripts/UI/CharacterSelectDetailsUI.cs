@@ -9,6 +9,10 @@ namespace HexaBit.Core {
         [SerializeField] private TabButton statsTab;
         [SerializeField] private TabButton infoTab;
 
+        [Header("Background")]
+        [Tooltip("Background image that sits between the active tab (in front) and inactive tabs (behind).")]
+        [SerializeField] private Image background;
+
         [SerializeField] private GameObject portraitPanel;
         [SerializeField] private GameObject statsPanel;
         [SerializeField] private GameObject infoPanel;
@@ -34,9 +38,9 @@ namespace HexaBit.Core {
         private HeroData currentHero;
 
         private void Awake() {
-            if (portraitTab != null) portraitTab.OnTabClicked.AddListener(() => ShowTab(0));
-            if (statsTab != null) statsTab.OnTabClicked.AddListener(() => ShowTab(1));
-            if (infoTab != null) infoTab.OnTabClicked.AddListener(() => ShowTab(2));
+            if (portraitTab != null) portraitTab.OnTabFocused.AddListener(() => ShowTab(0));
+            if (statsTab != null) statsTab.OnTabFocused.AddListener(() => ShowTab(1));
+            if (infoTab != null) infoTab.OnTabFocused.AddListener(() => ShowTab(2));
 
             ShowTab(0);
         }
@@ -99,6 +103,41 @@ namespace HexaBit.Core {
             if (portraitPanel != null) portraitPanel.SetActive(CurrentTabIndex == 0);
             if (statsPanel != null) statsPanel.SetActive(CurrentTabIndex == 1);
             if (infoPanel != null) infoPanel.SetActive(CurrentTabIndex == 2);
+
+            UpdateTabSiblingOrder();
+        }
+
+        /// <summary>
+        /// Keeps the active tab in front of the background and the inactive tabs behind it.
+        /// </summary>
+        private void UpdateTabSiblingOrder() {
+            if (background == null) return;
+
+            Transform bgTransform = background.transform;
+            int bgIndex = bgTransform.GetSiblingIndex();
+
+            TabButton activeTab = GetTabByIndex(CurrentTabIndex);
+
+            // Move inactive tabs behind the background, active tab in front
+            foreach (var tab in new[] { portraitTab, statsTab, infoTab }) {
+                if (tab == null) continue;
+
+                if (tab == activeTab) {
+                    tab.transform.SetAsLastSibling();
+                } else {
+                    // Place behind the background (index lower than bgIndex)
+                    tab.transform.SetSiblingIndex(Mathf.Max(0, bgIndex - 1));
+                }
+            }
+        }
+
+        private TabButton GetTabByIndex(int index) {
+            switch (index) {
+                case 0: return portraitTab;
+                case 1: return statsTab;
+                case 2: return infoTab;
+                default: return portraitTab;
+            }
         }
 
         private void Clear() {

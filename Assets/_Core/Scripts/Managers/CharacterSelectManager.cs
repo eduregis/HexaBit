@@ -126,6 +126,7 @@ namespace HexaBit.Core {
 
             foreach (var btn in spawnedButtons) {
                 btn.SetSelected(btn.HeroData == hero);
+                btn.SetConfirmed(false);
             }
         }
 
@@ -137,28 +138,29 @@ namespace HexaBit.Core {
         private void FocusConfirmButton() {
             isConfirmFocused = true;
 
-            // Switch navigation groups: disable hero buttons, enable confirm + tabs
             SetGroupNavigation(false);
 
-            // Turn off glow on the hero buttons
             foreach (var btn in spawnedButtons) {
                 btn.SetSelected(false);
+                btn.SetConfirmed(btn.HeroData == SelectedHero);
             }
 
             if (confirmButton != null && EventSystem.current != null && confirmButton.button != null) {
                 EventSystem.current.SetSelectedGameObject(confirmButton.button.gameObject);
-                // OnSelect on HUDButton will turn the glow on
             }
         }
 
         private void ReturnToHeroSelection() {
             isConfirmFocused = false;
 
-            // Switch navigation groups back: enable hero buttons, disable confirm + tabs
             SetGroupNavigation(true);
 
             if (EventSystem.current != null) {
                 EventSystem.current.SetSelectedGameObject(null);
+            }
+
+            foreach (var btn in spawnedButtons) {
+                btn.SetConfirmed(false);
             }
 
             CharacterSelectButton target = currentFocusedButton != null

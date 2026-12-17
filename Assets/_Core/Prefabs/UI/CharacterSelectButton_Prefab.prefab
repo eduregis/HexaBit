@@ -167,9 +167,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HexaBit.Core::HexaBit.Core.CharacterSelectButton
   portraitImage: {fileID: 4824979138247046785}
+  backgroundImage: {fileID: 2441754827219367914}
   button: {fileID: 6199533161302309276}
   selectedHighlight: {fileID: 8253709867300672579}
-  OnHeroSelected:
+  selectedBackgroundColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  OnHeroFocused:
+    m_PersistentCalls:
+      m_Calls: []
+  OnHeroConfirmed:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &6199533161302309276

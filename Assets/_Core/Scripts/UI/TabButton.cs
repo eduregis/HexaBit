@@ -34,7 +34,6 @@ namespace HexaBit.Core {
 
             if (button != null) {
                 button.onClick.AddListener(HandleClick);
-                // Keep the button's Transition as None or ColorTint handled by us; we manage the sprite.
             }
 
             ApplyVisual(false);

@@ -7,8 +7,16 @@ namespace HexaBit.Core {
     public class CharacterSelectButton : MonoBehaviour, ISelectHandler, IDeselectHandler {
         [Header("UI References")]
         [SerializeField] private Image portraitImage;
+        [SerializeField] private Image backgroundImage;
         [SerializeField] private Button button;
         [SerializeField] private GameObject selectedHighlight;
+
+        [Header("Background Colors")]
+        [Tooltip("Color used when this hero is confirmed and the focus is on the confirm group.")]
+        [SerializeField] private Color selectedBackgroundColor = new Color(1f, 0.85f, 0.2f, 1f);
+
+        private Color normalBackgroundColor;
+        private bool isConfirmed;
 
         [Header("Events")]
         public UnityEvent<HeroData> OnHeroFocused;
@@ -24,6 +32,10 @@ namespace HexaBit.Core {
             if (button != null) {
                 button.onClick.AddListener(HandleClick);
             }
+
+            if (backgroundImage != null) {
+                normalBackgroundColor = backgroundImage.color;
+            }
         }
 
         public void Setup(HeroData data) {
@@ -36,6 +48,18 @@ namespace HexaBit.Core {
         public void SetSelected(bool selected) {
             if (selectedHighlight != null) {
                 selectedHighlight.SetActive(selected);
+            }
+        }
+
+        /// <summary>
+        /// Controls the persistent background tint while the hero is confirmed
+        /// (focus is on the confirm button / tabs group).
+        /// </summary>
+        public void SetConfirmed(bool confirmed) {
+            isConfirmed = confirmed;
+
+            if (backgroundImage != null) {
+                backgroundImage.color = confirmed ? selectedBackgroundColor : normalBackgroundColor;
             }
         }
 
