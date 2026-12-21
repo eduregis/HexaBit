@@ -7,10 +7,8 @@ using UnityEngine.SceneManagement;
 using System.Linq;
 using Unity.Cinemachine;
 
-namespace HexaBit.Core
-{
-    public class GameplayManager : MonoBehaviour
-    {
+namespace HexaBit.Core {
+    public class GameplayManager : MonoBehaviour {
         public static GameplayManager Instance { get; private set; }
 
         [Header("Hero Setup")]
@@ -53,7 +51,7 @@ namespace HexaBit.Core
 
         // References to the dynamically instantiated UI panels
         private PauseUIManager currentPauseInstance;
-        private RestartUIManager currentRestartInstance;
+        private GameOverUIManager currentRestartInstance;
 
         public int CurrentXP => currentXP;
         public int CurrentLevel => currentLevel;
@@ -84,15 +82,12 @@ namespace HexaBit.Core
         public UnityEvent<int> OnKillCountChanged;
         public UnityEvent<float> OnTimerUpdated;
 
-        private void Awake()
-        {
-            if (Instance != null && Instance != this)
-            {
+        private void Awake() {
+            if (Instance != null && Instance != this) {
                 Destroy(gameObject);
                 return;
             }
             Instance = this;
-            DontDestroyOnLoad(gameObject);
 
             // Cache the UI Input Module from the scene's EventSystem
             CacheUIModule();
@@ -101,47 +96,37 @@ namespace HexaBit.Core
         /// <summary>
         /// Finds and caches the InputSystemUIInputModule from the scene's EventSystem.
         /// </summary>
-        private void CacheUIModule()
-        {
+        private void CacheUIModule() {
             var eventSystem = FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>();
-            if (eventSystem != null)
-            {
+            if (eventSystem != null) {
                 cachedUIModule = eventSystem.GetComponent<InputSystemUIInputModule>();
-                if (cachedUIModule == null)
-                {
+                if (cachedUIModule == null) {
                     Debug.LogWarning("GameplayManager: InputSystemUIInputModule not found on EventSystem!");
                 }
-            }
-            else
-            {
+            } else {
                 Debug.LogWarning("GameplayManager: EventSystem not found in the scene!");
             }
         }
 
-        private void OnEnable()
-        {
+        private void OnEnable() {
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
-        private void OnDisable()
-        {
+        private void OnDisable() {
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
-        private void Start()
-        {
+        private void Start() {
             InitializeForScene();
             _initialized = true;
         }
 
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-        {
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
             if (!_initialized) return;
             InitializeForScene();
         }
 
-        private void InitializeForScene()
-        {
+        private void InitializeForScene() {
             // Reset stats
             currentXP = 0;
             currentLevel = 1;
@@ -167,14 +152,19 @@ namespace HexaBit.Core
 
             CacheUIModule();
 
+            // If the player came from Character Select, override the inspector's hero list
+            List<HeroData> heroesToSpawn = heroesData;
+            if (GameSession.Instance != null && GameSession.Instance.HasSelection) {
+                heroesToSpawn = new List<HeroData> { GameSession.Instance.SelectedHero };
+            }
+
             // Instantiate heroes
-            for (int i = 0; i < heroesData.Count; i++)
-            {
+            for (int i = 0; i < heroesToSpawn.Count; i++) {
                 Transform spawnPos = (i < spawnPoints.Count) ? spawnPoints[i] : null;
                 Vector3 position = spawnPos != null ? spawnPos.position : Vector3.zero;
 
                 HeroController newHero = Instantiate(heroPrefab, position, Quaternion.identity);
-                newHero.SetHeroData(heroesData[i]);
+                newHero.SetHeroData(heroesToSpawn[i]);
                 AssignUIModuleToHero(newHero);
                 activeHeroes.Add(newHero);
             }
@@ -182,11 +172,9 @@ namespace HexaBit.Core
             if (activeHeroes.Count == 0) Debug.LogError("No heroes were spawned! Check Hero Data list.");
 
             // Camera setup
-            if (activeHeroes.Count > 0)
-            {
+            if (activeHeroes.Count > 0) {
                 if (vcam == null) vcam = FindFirstObjectByType<CinemachineCamera>();
-                if (vcam != null)
-                {
+                if (vcam != null) {
                     vcam.Follow = activeHeroes[0].transform;
                     vcam.LookAt = activeHeroes[0].transform;
                 }
@@ -196,54 +184,41 @@ namespace HexaBit.Core
         /// <summary>
         /// Assigns the cached UI Input Module to the given hero's PlayerInput component.
         /// </summary>
-        private void AssignUIModuleToHero(HeroController hero)
-        {
+        private void AssignUIModuleToHero(HeroController hero) {
             if (hero == null) return;
 
             PlayerInput playerInput = hero.GetComponent<PlayerInput>();
-            if (playerInput != null)
-            {
-                if (cachedUIModule != null)
-                {
+            if (playerInput != null) {
+                if (cachedUIModule != null) {
                     playerInput.uiInputModule = cachedUIModule;
-                }
-                else
-                {
+                } else {
                     Debug.LogWarning($"GameplayManager: Cannot assign UI Input Module to {hero.name} - module is null!");
                 }
-            }
-            else
-            {
+            } else {
                 Debug.LogWarning($"GameplayManager: PlayerInput not found on {hero.name}!");
             }
         }
 
-        private void OnHeroDied()
-        {
+        private void OnHeroDied() {
             bool allDead = true;
-            foreach (var hero in activeHeroes)
-            {
-                if (hero != null && !hero.IsDead)
-                {
+            foreach (var hero in activeHeroes) {
+                if (hero != null && !hero.IsDead) {
                     allDead = false;
                     break;
                 }
             }
 
-            if (allDead)
-            {
+            if (allDead) {
                 OpenRestartMenu();
             }
         }
         /// <summary>
         /// Instantiates and opens the Pause menu.
         /// </summary>
-        public void OpenPauseMenu()
-        {
+        public void OpenPauseMenu() {
             if (currentPauseInstance != null) return; // Already open
 
-            if (pausePanelPrefab != null)
-            {
+            if (pausePanelPrefab != null) {
                 GameObject pauseObj = Instantiate(pausePanelPrefab);
                 currentPauseInstance = pauseObj.GetComponent<PauseUIManager>();
             }
@@ -252,33 +227,27 @@ namespace HexaBit.Core
         /// <summary>
         /// Instantiates and opens the Restart menu.
         /// </summary>
-        private void OpenRestartMenu()
-        {
+        private void OpenRestartMenu() {
             if (currentRestartInstance != null) return;
 
-            if (restartPanelPrefab != null)
-            {
+            if (restartPanelPrefab != null) {
                 GameObject restartObj = Instantiate(restartPanelPrefab);
-                currentRestartInstance = restartObj.GetComponent<RestartUIManager>();
+                currentRestartInstance = restartObj.GetComponent<GameOverUIManager>();
             }
         }
 
-        private void Update()
-        {
-            if (!isTimerPaused)
-            {
+        private void Update() {
+            if (!isTimerPaused) {
                 currentTime += Time.deltaTime;
                 OnTimerUpdated?.Invoke(currentTime);
             }
         }
 
-        public void SetTimerPaused(bool paused)
-        {
+        public void SetTimerPaused(bool paused) {
             isTimerPaused = paused;
         }
 
-        public void AddXP(int amount, HeroController hero)
-        {
+        public void AddXP(int amount, HeroController hero) {
             currentXP += amount;
             OnXPChanged?.Invoke(currentXP);
 
@@ -289,27 +258,23 @@ namespace HexaBit.Core
             CheckForLevelUp();
         }
 
-        public void CheckForLevelUp()
-        {
+        public void CheckForLevelUp() {
             if (isLevelUpActive) return;
 
-            if (currentXP >= XPToNextLevel)
-            {
+            if (currentXP >= XPToNextLevel) {
                 currentXP -= XPToNextLevel;
                 currentLevel++;
                 isLevelUpActive = true;
 
                 HeroController targetHero = activeHeroes[Random.Range(0, activeHeroes.Count)];
 
-                if (levelUpPanelPrefab != null)
-                {
+                if (levelUpPanelPrefab != null) {
                     GameObject panelObj = Instantiate(levelUpPanelPrefab);
                     LevelUpUIManager uiManager = panelObj.GetComponent<LevelUpUIManager>();
 
                     List<LevelUpOption> options = GenerateChoices(3, targetHero);
 
-                    uiManager.OpenWithOptions(options, targetHero, (int selectedIndex) =>
-                    {
+                    uiManager.OpenWithOptions(options, targetHero, (int selectedIndex) => {
                         LevelUpOption chosenOption = options[selectedIndex];
                         chosenOption.onSelected.Invoke();
 
@@ -317,9 +282,7 @@ namespace HexaBit.Core
                         CheckForLevelUp();
                     });
 
-                }
-                else
-                {
+                } else {
                     isLevelUpActive = false;
                 }
 
@@ -328,14 +291,12 @@ namespace HexaBit.Core
             }
         }
 
-        public void AddKill()
-        {
+        public void AddKill() {
             totalKills++;
             OnKillCountChanged?.Invoke(totalKills);
         }
 
-        public class LevelUpOption
-        {
+        public class LevelUpOption {
             public string displayName;
             public string description;
             public Sprite icon;
@@ -344,8 +305,7 @@ namespace HexaBit.Core
             public System.Action onSelected;
         }
 
-        public HeroController GetActiveHero(int index)
-        {
+        public HeroController GetActiveHero(int index) {
             if (index >= 0 && index < activeHeroes.Count) return activeHeroes[index];
             return null;
         }

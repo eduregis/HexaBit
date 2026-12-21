@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace HexaBit.Core {
     [CreateAssetMenu(fileName = "[hero] New Hero", menuName = "HexaBit/Hero Data")]
@@ -7,6 +8,8 @@ namespace HexaBit.Core {
         [Header("General")]
         public string heroName;
         public Sprite icon;
+        public Sprite portrait;
+        public LocalizedString flavorText;
 
         [Header("Level Up Visuals")]
         public Sprite levelUpLowerBody;
@@ -53,5 +56,4 @@ namespace HexaBit.Core {
         PickupRadius,
         XPGain
     }
-
 }

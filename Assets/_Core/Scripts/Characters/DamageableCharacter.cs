@@ -10,8 +10,17 @@ namespace HexaBit.Core {
         [Header("Damage Feedback")]
         [SerializeField] protected GameObject damagePopupPrefab;
 
+        [Header("Visual References")]
+        [Tooltip("SpriteRenderer used for damage feedback and shield visuals. If left empty, it will try to find one on this object or its children.")]
+        [SerializeField] protected SpriteRenderer spriteRenderer;
+
+        [Header("Shield Visual")]
+        [SerializeField] private Material shieldMaterialTemplate;
+        [SerializeField] private Color defaultShieldOutlineColor = new Color(0.2f, 0.6f, 1f, 1f);
+        [SerializeField] private Color defaultShieldTintColor = new Color(0.2f, 0.6f, 1f, 0.3f);
+
         protected int currentHealth;
-        protected SpriteRenderer spriteRenderer;
+        protected int currentShield = 0;
         protected Color originalColor;
 
         // Shader Effects
@@ -19,13 +28,30 @@ namespace HexaBit.Core {
         protected Coroutine flashCoroutine;
         protected int hitFlashID;
         protected int dissolveAmountID;
+        private Material shieldMaterial;
+        private Material originalMaterial;
 
         public System.Action OnHealthChanged;
+        public System.Action OnShieldChanged;
+
+        public int GetCurrentHealth() => currentHealth;
+        public int GetCurrentShield() => currentShield;
+        public int GetMaxShield() => maxHealth; // Shield cap = current max HP
 
         protected virtual void Awake() {
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            // Optional: if not assigned in the Inspector, try to find one on this object or its children
+            if (spriteRenderer == null) {
+                spriteRenderer = GetComponent<SpriteRenderer>();
+            }
+            if (spriteRenderer == null) {
+                spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+            }
+
             if (spriteRenderer != null) {
                 originalColor = spriteRenderer.color;
+
+                // Save the original material before creating the runtime instance
+                originalMaterial = spriteRenderer.sharedMaterial;
 
                 // Setup Shader
                 if (spriteRenderer.material != null) {
@@ -33,6 +59,8 @@ namespace HexaBit.Core {
                     hitFlashID = Shader.PropertyToID("_HitFlash");
                     dissolveAmountID = Shader.PropertyToID("_DissolveAmount");
                 }
+            } else {
+                Debug.LogWarning($"{gameObject.name}: No SpriteRenderer found for DamageableCharacter visuals.");
             }
         }
 
@@ -46,10 +74,36 @@ namespace HexaBit.Core {
             currentHealth = maxHealth;
         }
 
+        /// <summary>
+        /// Adds shield up to the current max HP cap. Excess is discarded.
+        /// </summary>
+        public virtual void AddShield(int amount) {
+            if (amount <= 0) return;
+            int cap = GetMaxShield();
+            currentShield = Mathf.Min(currentShield + amount, cap);
+            OnShieldChanged?.Invoke();
+            UpdateShieldVisual();
+            Debug.Log($"{gameObject.name} gained shield. Shield: {currentShield}/{cap}");
+        }
+
         public virtual void TakeDamage(float damage, Color? popupColor = null) {
             float effectiveDamage = damage * DamageMultiplier;
             int finalDamage = (int)Mathf.Max(1, effectiveDamage - armor);
-            currentHealth -= finalDamage;
+
+            // Shield absorbs damage first
+            int shieldAbsorbed = 0;
+            if (currentShield > 0) {
+                shieldAbsorbed = Mathf.Min(currentShield, finalDamage);
+                currentShield -= shieldAbsorbed;
+                finalDamage -= shieldAbsorbed;
+                OnShieldChanged?.Invoke();
+                UpdateShieldVisual();
+            }
+
+            // Remaining damage goes to HP
+            if (finalDamage > 0) {
+                currentHealth -= finalDamage;
+            }
 
             // Flash Effect
             if (runtimeMaterial != null) {
@@ -60,7 +114,8 @@ namespace HexaBit.Core {
             // Animate taking damage (for Animator based characters)
             AnimateTakingDamage();
 
-            if (damagePopupPrefab != null) {
+            // Only show popup if HP actually lost health
+            if (finalDamage > 0 && damagePopupPrefab != null) {
                 GameObject popup = Instantiate(damagePopupPrefab, transform.position + Vector3.up * 0.5f, Quaternion.identity, transform.parent);
                 DamagePopup popupScript = popup.GetComponent<DamagePopup>();
                 if (popupScript != null) {
@@ -68,7 +123,7 @@ namespace HexaBit.Core {
                 }
             }
 
-            Debug.Log($"{gameObject.name} took {finalDamage} damage. Health: {currentHealth}/{maxHealth}");
+            Debug.Log($"{gameObject.name} took {finalDamage} HP damage (shield absorbed {shieldAbsorbed}). HP: {currentHealth}/{maxHealth}, Shield: {currentShield}/{GetMaxShield()}");
             OnHealthChanged?.Invoke();
 
             if (currentHealth <= 0) {
@@ -112,6 +167,28 @@ namespace HexaBit.Core {
             }
 
             Destroy(gameObject);
+        }
+
+        protected void UpdateShieldVisual() {
+            if (spriteRenderer == null || shieldMaterialTemplate == null) return;
+
+            bool hasShield = currentShield > 0;
+
+            if (hasShield) {
+                if (shieldMaterial == null) {
+                    // Instantiate from the template so Unity sets up _MainTex_TexelSize correctly
+                    shieldMaterial = new Material(shieldMaterialTemplate);
+                    shieldMaterial.SetColor("_OutlineColor", defaultShieldOutlineColor);
+                    shieldMaterial.SetColor("_ShieldTintColor", defaultShieldTintColor);
+                }
+                spriteRenderer.material = shieldMaterial;
+                runtimeMaterial = shieldMaterial; // keep hit flash working on the shield material too (needs _HitFlash in shader if you want flash to show)
+            } else {
+                if (originalMaterial != null) {
+                    spriteRenderer.material = originalMaterial;
+                    runtimeMaterial = spriteRenderer.material;
+                }
+            }
         }
 
         public virtual void Heal(float amount) {
