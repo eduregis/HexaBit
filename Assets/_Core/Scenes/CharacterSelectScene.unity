@@ -974,9 +974,9 @@ MonoBehaviour:
     m_Bottom: 0
   m_ChildAlignment: 0
   columns: 3
-  cellSize: {x: 143, y: 130}
-  horizontalSpacing: -28
-  verticalSpacing: 0
+  cellSize: {x: 71, y: 65}
+  horizontalSpacing: -16
+  verticalSpacing: 32
   offsetOddColumns: 1
   useHorizontalOffset: 0
 --- !u!1 &1223019813

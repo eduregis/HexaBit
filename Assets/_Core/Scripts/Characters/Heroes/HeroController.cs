@@ -25,6 +25,8 @@ namespace HexaBit.Core {
         public float ProjectileSpeedMultiplier { get; private set; } = 1f;
         public float GrowthMultiplier { get; private set; } = 1f;
 
+        protected override bool ShouldDissolveOnDeath => false;
+
         public bool IsDead { get; private set; } = false;
         public static event System.Action OnHeroDied;
 

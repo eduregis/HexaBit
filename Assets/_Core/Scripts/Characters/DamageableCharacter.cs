@@ -22,6 +22,7 @@ namespace HexaBit.Core {
         protected int currentHealth;
         protected int currentShield = 0;
         protected Color originalColor;
+        protected virtual bool ShouldDissolveOnDeath => true;
 
         // Shader Effects
         protected Material runtimeMaterial;
@@ -129,7 +130,9 @@ namespace HexaBit.Core {
             if (currentHealth <= 0) {
                 Die();
                 // Start dissolve after death
-                StartCoroutine(DissolveRoutine());
+                if (ShouldDissolveOnDeath) {
+                    StartCoroutine(DissolveRoutine());
+                }
             }
         }
 

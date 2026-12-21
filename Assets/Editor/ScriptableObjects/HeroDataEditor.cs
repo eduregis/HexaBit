@@ -25,6 +25,9 @@ public class HeroDataEditor : Editor {
         // Retrato exibido na tela de seleção (aba Portrait)
         data.portrait = (Sprite)EditorGUILayout.ObjectField("Portrait", data.portrait, typeof(Sprite), false);
 
+        // Sombra exibida atrás do retrato na tela de seleção
+        data.portraitShadow = (Sprite)EditorGUILayout.ObjectField("Portrait Shadow", data.portraitShadow, typeof(Sprite), false);
+
         // Flavor text localizável
         SerializedProperty flavorTextProp = serializedObject.FindProperty("flavorText");
         EditorGUILayout.PropertyField(flavorTextProp, new GUIContent("Flavor Text"));

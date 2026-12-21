@@ -6,18 +6,17 @@ using UnityEngine.EventSystems;
 namespace HexaBit.Core {
     public class CharacterSelectButton : MonoBehaviour, ISelectHandler, IDeselectHandler {
         [Header("UI References")]
+        [SerializeField] private Image portraitShadowImage;
         [SerializeField] private Image portraitImage;
         [SerializeField] private Image backgroundImage;
         [SerializeField] private Button button;
+        [SerializeField] private GameObject selectedHighlight;
 
         [Header("Background Sprites")]
-        [Tooltip("Sprite used when the button has no focus.")]
+        [Tooltip("Sprite used when this hero is not confirmed.")]
         [SerializeField] private Sprite normalBackgroundSprite;
 
-        [Tooltip("Sprite used when the button has focus.")]
-        [SerializeField] private Sprite focusedBackgroundSprite;
-
-        [Tooltip("Sprite used when the hero is confirmed/selected (focus moved to the confirm group).")]
+        [Tooltip("Sprite used when this hero is confirmed (focus moved to the confirm group).")]
         [SerializeField] private Sprite selectedBackgroundSprite;
 
         [Header("Events")]
@@ -42,8 +41,14 @@ namespace HexaBit.Core {
 
         public void Setup(HeroData data) {
             heroData = data;
+
             if (portraitImage != null && data != null) {
-                portraitImage.sprite = data.icon;
+                portraitImage.sprite = data.portrait;
+            }
+
+            if (portraitShadowImage != null && data != null) {
+                portraitShadowImage.sprite = data.portraitShadow;
+                portraitShadowImage.enabled = data.portraitShadow != null;
             }
         }
 
@@ -62,20 +67,20 @@ namespace HexaBit.Core {
         }
 
         private void RefreshVisual() {
-            if (backgroundImage == null) return;
-
-            Sprite target;
-
-            if (isConfirmed && selectedBackgroundSprite != null) {
-                target = selectedBackgroundSprite;
-            } else if (isFocused && focusedBackgroundSprite != null) {
-                target = focusedBackgroundSprite;
-            } else {
-                target = normalBackgroundSprite;
+            // Highlight object only reacts to focus
+            if (selectedHighlight != null) {
+                selectedHighlight.SetActive(isFocused);
             }
 
-            if (target != null) {
-                backgroundImage.sprite = target;
+            // Background image reacts to confirmed/selected state
+            if (backgroundImage != null) {
+                Sprite target = isConfirmed && selectedBackgroundSprite != null
+                    ? selectedBackgroundSprite
+                    : normalBackgroundSprite;
+
+                if (target != null) {
+                    backgroundImage.sprite = target;
+                }
             }
         }
 

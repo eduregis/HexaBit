@@ -14,6 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeroData
   heroName: Sam
   icon: {fileID: -1893773006, guid: f70ff32d384a41b4bba1d4812e9fe8d5, type: 3}
+  portrait: {fileID: 3018629839996797347, guid: 0fa3aad20a82e454fb1f4fe24e79b3e4, type: 3}
+  portraitShadow: {fileID: 7420518852555744197, guid: 0fa3aad20a82e454fb1f4fe24e79b3e4, type: 3}
+  flavorText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   levelUpLowerBody: {fileID: 21300000, guid: 7d961f3abf120da4184f25fa0faecf8e, type: 3}
   levelUpUpperBody: {fileID: 21300000, guid: 5f16168977aef564db40f7f2cd7b7093, type: 3}
   startingWeapon: {fileID: 11400000, guid: 9e20170d8e1e5b84d9df6534f953308a, type: 2}
@@ -25,3 +36,6 @@ MonoBehaviour:
   growthMultiplier: 1
   animatorController: {fileID: 22100000, guid: 9ce1bc9849e936347ae685e5a02d5c0e, type: 2}
   abilities: []
+  references:
+    version: 2
+    RefIds: []
