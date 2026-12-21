@@ -231,8 +231,8 @@ MonoBehaviour:
   damagePopupPrefab: {fileID: 8336546267491661475, guid: 2a3bab496c7a0524eb868ef14d8b5d10, type: 3}
   spriteRenderer: {fileID: 8982428603343893304}
   shieldMaterialTemplate: {fileID: 2100000, guid: 1aba4266f17fcc24d83d3cb66f19a281, type: 2}
-  defaultShieldOutlineColor: {r: 0.2, g: 0.6, b: 1, a: 1}
-  defaultShieldTintColor: {r: 0.2, g: 0.6, b: 1, a: 0.12156863}
+  defaultShieldOutlineColor: {r: 1, g: 0.75248975, b: 0.19999999, a: 1}
+  defaultShieldTintColor: {r: 1, g: 0.7529412, b: 0.2, a: 0.12156863}
   heroData: {fileID: 11400000, guid: 468c4b60820aa844a89bce559cd45658, type: 2}
   maxWeaponSlots: 5
   weaponSlots: []

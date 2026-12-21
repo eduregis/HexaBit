@@ -9,20 +9,24 @@ namespace HexaBit.Core {
         [SerializeField] private Image portraitImage;
         [SerializeField] private Image backgroundImage;
         [SerializeField] private Button button;
-        [SerializeField] private GameObject selectedHighlight;
 
-        [Header("Background Colors")]
-        [Tooltip("Color used when this hero is confirmed and the focus is on the confirm group.")]
-        [SerializeField] private Color selectedBackgroundColor = new Color(1f, 0.85f, 0.2f, 1f);
+        [Header("Background Sprites")]
+        [Tooltip("Sprite used when the button has no focus.")]
+        [SerializeField] private Sprite normalBackgroundSprite;
 
-        private Color normalBackgroundColor;
-        private bool isConfirmed;
+        [Tooltip("Sprite used when the button has focus.")]
+        [SerializeField] private Sprite focusedBackgroundSprite;
+
+        [Tooltip("Sprite used when the hero is confirmed/selected (focus moved to the confirm group).")]
+        [SerializeField] private Sprite selectedBackgroundSprite;
 
         [Header("Events")]
         public UnityEvent<HeroData> OnHeroFocused;
         public UnityEvent<HeroData> OnHeroConfirmed;
 
         private HeroData heroData;
+        private bool isFocused;
+        private bool isConfirmed;
 
         public HeroData HeroData => heroData;
         public Button Button => button;
@@ -33,9 +37,7 @@ namespace HexaBit.Core {
                 button.onClick.AddListener(HandleClick);
             }
 
-            if (backgroundImage != null) {
-                normalBackgroundColor = backgroundImage.color;
-            }
+            RefreshVisual();
         }
 
         public void Setup(HeroData data) {
@@ -46,20 +48,34 @@ namespace HexaBit.Core {
         }
 
         public void SetSelected(bool selected) {
-            if (selectedHighlight != null) {
-                selectedHighlight.SetActive(selected);
-            }
+            isFocused = selected;
+            RefreshVisual();
         }
 
         /// <summary>
-        /// Controls the persistent background tint while the hero is confirmed
+        /// Controls the persistent selected background sprite while the hero is confirmed
         /// (focus is on the confirm button / tabs group).
         /// </summary>
         public void SetConfirmed(bool confirmed) {
             isConfirmed = confirmed;
+            RefreshVisual();
+        }
 
-            if (backgroundImage != null) {
-                backgroundImage.color = confirmed ? selectedBackgroundColor : normalBackgroundColor;
+        private void RefreshVisual() {
+            if (backgroundImage == null) return;
+
+            Sprite target;
+
+            if (isConfirmed && selectedBackgroundSprite != null) {
+                target = selectedBackgroundSprite;
+            } else if (isFocused && focusedBackgroundSprite != null) {
+                target = focusedBackgroundSprite;
+            } else {
+                target = normalBackgroundSprite;
+            }
+
+            if (target != null) {
+                backgroundImage.sprite = target;
             }
         }
 

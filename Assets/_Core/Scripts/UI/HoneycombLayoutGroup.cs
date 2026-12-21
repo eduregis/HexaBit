@@ -8,8 +8,8 @@ namespace HexaBit.Core {
         [Tooltip("Number of columns in the grid.")]
         [SerializeField] private int columns = 3;
 
-        [Tooltip("Size of each hexagonal cell (width, height).")]
-        [SerializeField] private Vector2 cellSize = new Vector2(180f, 180f);
+        [Tooltip("Size of each cell (width, height).")]
+        [SerializeField] private Vector2 cellSize = new Vector2(71f, 65f);
 
         [Tooltip("Horizontal spacing between columns.")]
         [SerializeField] private float horizontalSpacing = 0f;
@@ -17,10 +17,10 @@ namespace HexaBit.Core {
         [Tooltip("Vertical spacing between rows.")]
         [SerializeField] private float verticalSpacing = 0f;
 
-        [Tooltip("If true, odd columns are shifted down by half a cell height (classic honeycomb).")]
+        [Tooltip("If true, odd columns are shifted by half a cell (classic honeycomb).")]
         [SerializeField] private bool offsetOddColumns = true;
 
-        [Tooltip("Optional: if true, rows in odd columns are shifted horizontally by half a cell width instead.")]
+        [Tooltip("If true, the offset is applied horizontally instead of vertically.")]
         [SerializeField] private bool useHorizontalOffset = false;
 
         public override void CalculateLayoutInputHorizontal() {
@@ -35,7 +35,9 @@ namespace HexaBit.Core {
             int count = rectChildren.Count;
             int rows = Mathf.CeilToInt((float)count / columns);
             float totalHeight = padding.vertical + rows * cellSize.y + Mathf.Max(0, rows - 1) * verticalSpacing;
-            if (offsetOddColumns) totalHeight += cellSize.y * 0.5f;
+            if (offsetOddColumns) {
+                totalHeight += useHorizontalOffset ? 0f : (cellSize.y + verticalSpacing) * 0.5f;
+            }
             SetLayoutInputForAxis(totalHeight, totalHeight, -1, 1);
         }
 
@@ -62,9 +64,9 @@ namespace HexaBit.Core {
 
                     if (offsetOddColumns && (x % 2 == 1)) {
                         if (useHorizontalOffset) {
-                            posX += cellSize.x * 0.5f;
+                            posX += (cellSize.x + horizontalSpacing) * 0.5f;
                         } else {
-                            posY += cellSize.y * 0.5f;
+                            posY += (cellSize.y + verticalSpacing) * 0.5f;
                         }
                     }
 
