@@ -20,6 +20,7 @@ namespace HexaBit.Core {
 
         [Header("Navigation")]
         [SerializeField] private SceneObject gameplayScene;
+        [SerializeField] private BackButton backButton;
 
         private readonly List<CharacterSelectButton> spawnedButtons = new List<CharacterSelectButton>();
         private CharacterSelectButton currentFocusedButton;
@@ -36,8 +37,6 @@ namespace HexaBit.Core {
             }
 
             if (confirmButton != null) {
-                
-
                 if (confirmButton.Button != null) {
                     confirmButton.Button.onClick.RemoveAllListeners();
                     confirmButton.Button.onClick.AddListener(ConfirmSelection);
@@ -190,6 +189,13 @@ namespace HexaBit.Core {
                 var nav = btn.Button.navigation;
                 nav.mode = heroGroupActive ? Navigation.Mode.Automatic : Navigation.Mode.None;
                 btn.Button.navigation = nav;
+            }
+
+            // Back button belongs to the hero selection group
+            if (backButton != null && backButton.Button != null) {
+                var backNav = backButton.Button.navigation;
+                backNav.mode = heroGroupActive ? Navigation.Mode.Automatic : Navigation.Mode.None;
+                backButton.Button.navigation = backNav;
             }
 
             // Confirm button + tabs

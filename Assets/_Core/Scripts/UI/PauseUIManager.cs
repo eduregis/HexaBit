@@ -11,10 +11,6 @@ namespace HexaBit.Core {
         [SerializeField] private HUDButton restartButton;
         [SerializeField] private HUDButton quitButton;
 
-        [Header("Navigation")]
-        [Tooltip("Scene to load when quitting. Leave empty to use NavigationCoordinator's default or Character Select.")]
-        [SerializeField] private SceneObject quitScene;
-
         private HUDButton[] _buttons;
         private bool _isClosing = false;
 
@@ -103,13 +99,10 @@ namespace HexaBit.Core {
             }
 
             // Navigate to the configured quit scene (or fallback to Character Select via NavigationCoordinator)
-            if (quitScene != null && NavigationCoordinator.Instance != null) {
-                NavigationCoordinator.Instance.LoadScene(quitScene);
-            } else if (NavigationCoordinator.Instance != null) {
-                Debug.LogWarning("PauseUIManager: quitScene not assigned. Loading default initial scene via NavigationCoordinator.");
-                NavigationCoordinator.Instance.LoadInitialScene();
+            if (NavigationCoordinator.Instance != null) {
+                NavigationCoordinator.Instance.GoBack();
             } else {
-                Debug.LogError("PauseUIManager: NavigationCoordinator not found. Cannot change scene.");
+                Debug.LogError("GameOverUIManager: NavigationCoordinator not found. Cannot change scene.");
             }
         }
     }

@@ -90,6 +90,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HexaBit.Core::HexaBit.Core.BackButton
   button: {fileID: 407455439190408130}
+  focusVisual: {fileID: 0}
+  callGoBackOnClick: 1
+  backgroundImage: {fileID: 0}
+  normalSprite: {fileID: 3969623800632848198, guid: b7260b42336006547921d31b7bb300fd, type: 3}
+  focusedSprite: {fileID: -4860782408292249980, guid: 8238a93c5df81ed43ab5ae0341207cae, type: 3}
 --- !u!114 &407455439190408130
 MonoBehaviour:
   m_ObjectHideFlags: 0

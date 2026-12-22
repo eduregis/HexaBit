@@ -441,7 +441,6 @@ MonoBehaviour:
   restartPanel: {fileID: 3985812389292390237}
   restartButton: {fileID: 1977330220756342043}
   quitButton: {fileID: 6106687815894420093}
-  quitScene: {fileID: 11400000, guid: 3af2142bfe92f6444b2dad559a3d4e1b, type: 2}
 --- !u!114 &8186160098340943077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -696,7 +695,7 @@ PrefabInstance:
       objectReference: {fileID: 6740188192377645863}
     - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
