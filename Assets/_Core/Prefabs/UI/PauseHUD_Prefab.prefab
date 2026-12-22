@@ -431,7 +431,6 @@ MonoBehaviour:
   resumeButton: {fileID: 1382709590525653182}
   restartButton: {fileID: 3228371978360751319}
   quitButton: {fileID: 2663968700649736099}
-  quitScene: {fileID: 11400000, guid: 3af2142bfe92f6444b2dad559a3d4e1b, type: 2}
 --- !u!114 &6047476898383027376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -479,7 +478,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 64
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 640, y: 320}
+  m_ReferenceResolution: {x: 640, y: 360}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -531,6 +530,18 @@ PrefabInstance:
     - target: {fileID: 3251147631144581953, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.b
+      value: 0.21568628
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.g
+      value: 0.8117647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.r
+      value: 0.17254902
       objectReference: {fileID: 0}
     - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_Navigation.m_Mode
@@ -724,6 +735,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7960490044854378893}
     m_Modifications:
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.b
+      value: 0.23505898
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.g
+      value: 0.172549
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_Navigation.m_Mode
       value: 4
@@ -742,7 +765,7 @@ PrefabInstance:
       objectReference: {fileID: 6181552386216988290}
     - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -908,6 +931,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7960490044854378893}
     m_Modifications:
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8117647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.g
+      value: 0.6156863
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389209174418352106, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
+      propertyPath: m_Color.r
+      value: 0.17254902
+      objectReference: {fileID: 0}
     - target: {fileID: 6253709934186300218, guid: 42b47568b7f5e45f0bc4835b1a571999, type: 3}
       propertyPath: m_Navigation.m_Mode
       value: 4

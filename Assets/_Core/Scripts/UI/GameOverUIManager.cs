@@ -9,10 +9,6 @@ namespace HexaBit.Core {
         [SerializeField] private HUDButton restartButton;
         [SerializeField] private HUDButton quitButton;
 
-        [Header("Navigation")]
-        [Tooltip("Scene to load when quitting. Leave empty to use NavigationCoordinator's default or Character Select.")]
-        [SerializeField] private SceneObject quitScene;
-
         private HUDButton[] _buttons;
 
         private void Awake() {
@@ -20,14 +16,14 @@ namespace HexaBit.Core {
 
             if (restartPanel != null) restartPanel.SetActive(false);
 
-            if (restartButton != null && restartButton.button != null) {
-                restartButton.button.onClick.RemoveAllListeners();
-                restartButton.button.onClick.AddListener(RestartGame);
+            if (restartButton != null && restartButton.Button != null) {
+                restartButton.Button.onClick.RemoveAllListeners();
+                restartButton.Button.onClick.AddListener(RestartGame);
             }
 
-            if (quitButton != null && quitButton.button != null) {
-                quitButton.button.onClick.RemoveAllListeners();
-                quitButton.button.onClick.AddListener(QuitGame);
+            if (quitButton != null && quitButton.Button != null) {
+                quitButton.Button.onClick.RemoveAllListeners();
+                quitButton.Button.onClick.AddListener(QuitGame);
             }
 
             SetupSelectionListeners();
@@ -36,19 +32,19 @@ namespace HexaBit.Core {
         private void Start() {
             if (restartPanel != null) restartPanel.SetActive(true);
 
-            if (restartButton != null && restartButton.button != null && EventSystem.current != null) {
-                EventSystem.current.SetSelectedGameObject(restartButton.button.gameObject);
+            if (restartButton != null && restartButton.Button != null && EventSystem.current != null) {
+                EventSystem.current.SetSelectedGameObject(restartButton.Button.gameObject);
                 SetSelectedButton(0);
             }
         }
 
         private void SetupSelectionListeners() {
             for (int i = 0; i < _buttons.Length; i++) {
-                if (_buttons[i] == null || _buttons[i].button == null) continue;
+                if (_buttons[i] == null || _buttons[i].Button == null) continue;
 
-                EventTrigger trigger = _buttons[i].button.gameObject.GetComponent<EventTrigger>();
+                EventTrigger trigger = _buttons[i].Button.gameObject.GetComponent<EventTrigger>();
                 if (trigger == null)
-                    trigger = _buttons[i].button.gameObject.AddComponent<EventTrigger>();
+                    trigger = _buttons[i].Button.gameObject.AddComponent<EventTrigger>();
 
                 trigger.triggers.Clear();
 
@@ -92,11 +88,8 @@ namespace HexaBit.Core {
             }
 
             // Navigate to the configured quit scene (or fallback to Character Select via NavigationCoordinator)
-            if (quitScene != null && NavigationCoordinator.Instance != null) {
-                NavigationCoordinator.Instance.LoadScene(quitScene);
-            } else if (NavigationCoordinator.Instance != null) {
-                Debug.LogWarning("GameOverUIManager: quitScene not assigned. Loading default initial scene via NavigationCoordinator.");
-                NavigationCoordinator.Instance.LoadInitialScene();
+            if (NavigationCoordinator.Instance != null) {
+                NavigationCoordinator.Instance.GoBack();
             } else {
                 Debug.LogError("GameOverUIManager: NavigationCoordinator not found. Cannot change scene.");
             }

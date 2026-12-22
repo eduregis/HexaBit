@@ -20,6 +20,7 @@ namespace HexaBit.Core {
 
         [Header("Navigation")]
         [SerializeField] private SceneObject gameplayScene;
+        [SerializeField] private BackButton backButton;
 
         private readonly List<CharacterSelectButton> spawnedButtons = new List<CharacterSelectButton>();
         private CharacterSelectButton currentFocusedButton;
@@ -36,13 +37,9 @@ namespace HexaBit.Core {
             }
 
             if (confirmButton != null) {
-                if (confirmButton.button == null) {
-                    confirmButton.button = confirmButton.GetComponent<Button>();
-                }
-
-                if (confirmButton.button != null) {
-                    confirmButton.button.onClick.RemoveAllListeners();
-                    confirmButton.button.onClick.AddListener(ConfirmSelection);
+                if (confirmButton.Button != null) {
+                    confirmButton.Button.onClick.RemoveAllListeners();
+                    confirmButton.Button.onClick.AddListener(ConfirmSelection);
                 }
             }
 
@@ -66,8 +63,17 @@ namespace HexaBit.Core {
                 }
             }
 
-            if (backPressed && isConfirmFocused) {
-                ReturnToHeroSelection();
+            if (backPressed) {
+                if (isConfirmFocused) {
+                    ReturnToHeroSelection();
+                } else {
+                    // Focus is on the hero selection honeycomb: go back to the previous screen
+                    if (NavigationCoordinator.Instance != null) {
+                        NavigationCoordinator.Instance.GoBack();
+                    } else {
+                        Debug.LogError("CharacterSelectManager: NavigationCoordinator not found.");
+                    }
+                }
             }
         }
 
@@ -145,8 +151,8 @@ namespace HexaBit.Core {
                 btn.SetConfirmed(btn.HeroData == SelectedHero);
             }
 
-            if (confirmButton != null && EventSystem.current != null && confirmButton.button != null) {
-                EventSystem.current.SetSelectedGameObject(confirmButton.button.gameObject);
+            if (confirmButton != null && EventSystem.current != null && confirmButton.Button != null) {
+                EventSystem.current.SetSelectedGameObject(confirmButton.Button.gameObject);
             }
         }
 
@@ -185,10 +191,16 @@ namespace HexaBit.Core {
                 btn.Button.navigation = nav;
             }
 
+            // Back button belongs to the hero selection group
+            if (backButton != null && backButton.Button != null) {
+                var backNav = backButton.Button.navigation;
+                backNav.mode = heroGroupActive ? Navigation.Mode.Automatic : Navigation.Mode.None;
+                backButton.Button.navigation = backNav;
+            }
+
             // Confirm button + tabs
             if (heroGroupActive) {
-                // Disable the confirm group while the honeycomb is active
-                SetNavigationMode(confirmButton != null ? confirmButton.button : null, Navigation.Mode.None);
+                SetNavigationMode(confirmButton != null ? confirmButton.Button : null, Navigation.Mode.None);
 
                 if (detailsUI != null) {
                     SetNavigationMode(detailsUI.PortraitTabButton, Navigation.Mode.None);
@@ -196,13 +208,12 @@ namespace HexaBit.Core {
                     SetNavigationMode(detailsUI.InfoTabButton, Navigation.Mode.None);
                 }
             } else {
-                // Enable the confirm group with explicit navigation so CONFIRM <-> Tabs works
                 SetupConfirmGroupNavigation();
             }
         }
 
         private void SetupConfirmGroupNavigation() {
-            Button confirmBtn = confirmButton != null ? confirmButton.button : null;
+            Button confirmBtn = confirmButton != null ? confirmButton.Button : null;
             Button portraitTab = detailsUI != null ? detailsUI.PortraitTabButton : null;
             Button statsTab = detailsUI != null ? detailsUI.StatsTabButton : null;
             Button infoTab = detailsUI != null ? detailsUI.InfoTabButton : null;

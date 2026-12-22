@@ -14,6 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: HexaBit.Core::HexaBit.Core.HeroData
   heroName: Dandara
   icon: {fileID: 7886723361015073287, guid: dbc6e9925cc2e5f4687997bc265a860f, type: 3}
+  portrait: {fileID: -7325302401283179477, guid: a2390f238abf4c64a907a877b2ece954, type: 3}
+  portraitShadow: {fileID: -5912998158321966857, guid: a2390f238abf4c64a907a877b2ece954, type: 3}
+  flavorText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   levelUpLowerBody: {fileID: 0}
   levelUpUpperBody: {fileID: 0}
   startingWeapon: {fileID: 11400000, guid: a0c56bfbbd5c54f4b9643e25bd92eca8, type: 2}
@@ -25,3 +36,6 @@ MonoBehaviour:
   growthMultiplier: 1
   animatorController: {fileID: 22100000, guid: 34835304526547d4d8fe50329fc1627b, type: 2}
   abilities: []
+  references:
+    version: 2
+    RefIds: []

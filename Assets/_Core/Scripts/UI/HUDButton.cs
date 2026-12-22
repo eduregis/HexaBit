@@ -5,7 +5,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
 namespace HexaBit.Core {
-    public class HUDButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler, IPointerExitHandler {
+    public class HUDButton : NavigableButton, IPointerEnterHandler, IPointerExitHandler {
         [Header("UI References")]
         public Image backgroundImage;
         public Image selectionGlow;
@@ -15,47 +15,58 @@ namespace HexaBit.Core {
         [Tooltip("Called when the button receives focus.")]
         public UnityEvent OnFocusEvent;
 
-        public Button button;
+        private bool isPointerHover;
 
-        private bool isFocused;
-
-        private void Awake() {
-            if (button == null) button = GetComponent<Button>();
-
-            // Initial state: glow off unless something else turns it on
-            SetSelected(false);
+        private void Reset() {
+            button = GetComponent<Button>();
         }
 
-        public void OnSelect(BaseEventData eventData) {
-            SetSelected(true);
+        protected override void Awake() {
+            base.Awake();
+
+            // Ensure the glow starts hidden; it will be enabled when the button receives focus
+            if (selectionGlow != null) {
+                selectionGlow.gameObject.SetActive(false);
+            }
         }
 
-        public void OnDeselect(BaseEventData eventData) {
-            SetSelected(false);
+        private void OnEnable() {
+            // Also reset when the button is re-enabled (e.g. returning to a screen)
+            if (selectionGlow != null) {
+                selectionGlow.gameObject.SetActive(IsFocused);
+            }
+        }
+
+        public override void OnSelect(BaseEventData eventData) {
+            base.OnSelect(eventData);
+            if (selectionGlow != null) selectionGlow.gameObject.SetActive(true);
+            OnFocusEvent?.Invoke();
+        }
+
+        public override void OnDeselect(BaseEventData eventData) {
+            base.OnDeselect(eventData);
+            if (!isPointerHover && selectionGlow != null) selectionGlow.gameObject.SetActive(false);
+        }
+
+        public override void SetSelected(bool selected) {
+            base.SetSelected(selected);
+            if (selectionGlow != null) selectionGlow.gameObject.SetActive(selected);
+            if (selected) OnFocusEvent?.Invoke();
+        }
+
+        protected override void ApplyFocusVisual(bool focused) {
+            base.ApplyFocusVisual(focused);
+            if (selectionGlow != null) selectionGlow.gameObject.SetActive(focused);
         }
 
         public void OnPointerEnter(PointerEventData eventData) {
-            if (!isFocused) {
-                if (selectionGlow != null) selectionGlow.gameObject.SetActive(true);
-            }
+            isPointerHover = true;
+            if (selectionGlow != null) selectionGlow.gameObject.SetActive(true);
         }
 
         public void OnPointerExit(PointerEventData eventData) {
-            if (!isFocused) {
-                if (selectionGlow != null) selectionGlow.gameObject.SetActive(false);
-            }
-        }
-
-        /// <summary>
-        /// Enables or disables the selection glow to indicate focus.
-        /// </summary>
-        public void SetSelected(bool isSelected) {
-            isFocused = isSelected;
-
-            if (selectionGlow != null) {
-                if (isSelected) OnFocusEvent?.Invoke();
-                selectionGlow.gameObject.SetActive(isSelected);
-            }
+            isPointerHover = false;
+            if (!IsFocused && selectionGlow != null) selectionGlow.gameObject.SetActive(false);
         }
     }
 }

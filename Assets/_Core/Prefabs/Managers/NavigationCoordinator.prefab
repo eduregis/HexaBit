@@ -44,4 +44,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68f620aeae00aa845aebc767fa63a372, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HexaBit.Core::HexaBit.Core.NavigationCoordinator
-  initialScene: {fileID: 0}
+  initialScene: {fileID: 11400000, guid: 32a4280b586a54a4e830ba76aefce330, type: 2}
+  allSceneObjects:
+  - {fileID: 11400000, guid: 32a4280b586a54a4e830ba76aefce330, type: 2}
+  - {fileID: 11400000, guid: 36d5b5ed9bf143d459f4e4fcc9e02272, type: 2}
+  - {fileID: 11400000, guid: 3af2142bfe92f6444b2dad559a3d4e1b, type: 2}
+  - {fileID: 11400000, guid: 169dbdd2094a9d24886638ee87526f14, type: 2}

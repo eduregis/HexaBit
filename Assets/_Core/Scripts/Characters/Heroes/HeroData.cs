@@ -9,6 +9,7 @@ namespace HexaBit.Core {
         public string heroName;
         public Sprite icon;
         public Sprite portrait;
+        public Sprite portraitShadow;
         public LocalizedString flavorText;
 
         [Header("Level Up Visuals")]
