@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2c7f22a5ddb3fa1469705456c2bcc79d
+guid: b7260b42336006547921d31b7bb300fd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -530138011520771460
-    second: HB_ui_charportrait_dandara_0
+      213: 3969623800632848198
+    second: HB_navigation_arrow_left_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,67 +126,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HB_ui_charportrait_dandara_0
+      name: HB_navigation_arrow_left_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 71
-        height: 65
+        width: 16
+        height: 16
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c7a5f5d894294a8f0800000000000000
-      internalID: -530138011520771460
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HB_ui_charportrait_dandara_1
-      rect:
-        serializedVersion: 2
-        x: 71
-        y: 0
-        width: 71
-        height: 65
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 296fda519ace7c54db7853574da22d8d
-      internalID: -1926229562
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HB_ui_charportrait_dandara_2
-      rect:
-        serializedVersion: 2
-        x: 142
-        y: 0
-        width: 71
-        height: 65
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f530a93e0c19c2d4e9ee68c0874ebcc6
-      internalID: -2143188307
+      spriteID: 64f28a090dfe61730800000000000000
+      internalID: 3969623800632848198
       vertices: []
       indices: 
       edges: []
@@ -195,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1d928587284ef0547841aeaef10627ef
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -203,13 +159,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":71.0,"y":65.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      HB_ui_charportrait_dandara_0: -530138011520771460
-      HB_ui_charportrait_dandara_1: -1926229562
-      HB_ui_charportrait_dandara_2: -2143188307
+      HB_navigation_arrow_left_0: 3969623800632848198
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -20,14 +20,14 @@ namespace HexaBit.Core {
 
             if (restartPanel != null) restartPanel.SetActive(false);
 
-            if (restartButton != null && restartButton.button != null) {
-                restartButton.button.onClick.RemoveAllListeners();
-                restartButton.button.onClick.AddListener(RestartGame);
+            if (restartButton != null && restartButton.Button != null) {
+                restartButton.Button.onClick.RemoveAllListeners();
+                restartButton.Button.onClick.AddListener(RestartGame);
             }
 
-            if (quitButton != null && quitButton.button != null) {
-                quitButton.button.onClick.RemoveAllListeners();
-                quitButton.button.onClick.AddListener(QuitGame);
+            if (quitButton != null && quitButton.Button != null) {
+                quitButton.Button.onClick.RemoveAllListeners();
+                quitButton.Button.onClick.AddListener(QuitGame);
             }
 
             SetupSelectionListeners();
@@ -36,19 +36,19 @@ namespace HexaBit.Core {
         private void Start() {
             if (restartPanel != null) restartPanel.SetActive(true);
 
-            if (restartButton != null && restartButton.button != null && EventSystem.current != null) {
-                EventSystem.current.SetSelectedGameObject(restartButton.button.gameObject);
+            if (restartButton != null && restartButton.Button != null && EventSystem.current != null) {
+                EventSystem.current.SetSelectedGameObject(restartButton.Button.gameObject);
                 SetSelectedButton(0);
             }
         }
 
         private void SetupSelectionListeners() {
             for (int i = 0; i < _buttons.Length; i++) {
-                if (_buttons[i] == null || _buttons[i].button == null) continue;
+                if (_buttons[i] == null || _buttons[i].Button == null) continue;
 
-                EventTrigger trigger = _buttons[i].button.gameObject.GetComponent<EventTrigger>();
+                EventTrigger trigger = _buttons[i].Button.gameObject.GetComponent<EventTrigger>();
                 if (trigger == null)
-                    trigger = _buttons[i].button.gameObject.AddComponent<EventTrigger>();
+                    trigger = _buttons[i].Button.gameObject.AddComponent<EventTrigger>();
 
                 trigger.triggers.Clear();
 

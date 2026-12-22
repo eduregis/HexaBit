@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace HexaBit.Core {
     public class PauseUIManager : MonoBehaviour {
@@ -22,58 +23,35 @@ namespace HexaBit.Core {
 
             if (pausePanel != null) pausePanel.SetActive(false);
 
-            if (resumeButton != null && resumeButton.button != null) {
-                resumeButton.button.onClick.RemoveAllListeners();
-                resumeButton.button.onClick.AddListener(ClosePauseMenu);
+            if (resumeButton != null && resumeButton.Button != null) {
+                resumeButton.Button.onClick.RemoveAllListeners();
+                resumeButton.Button.onClick.AddListener(ClosePauseMenu);
             }
 
-            if (restartButton != null && restartButton.button != null) {
-                restartButton.button.onClick.RemoveAllListeners();
-                restartButton.button.onClick.AddListener(RestartGame);
+            if (restartButton != null && restartButton.Button != null) {
+                restartButton.Button.onClick.RemoveAllListeners();
+                restartButton.Button.onClick.AddListener(RestartGame);
             }
 
-            if (quitButton != null && quitButton.button != null) {
-                quitButton.button.onClick.RemoveAllListeners();
-                quitButton.button.onClick.AddListener(QuitGame);
+            if (quitButton != null && quitButton.Button != null) {
+                quitButton.Button.onClick.RemoveAllListeners();
+                quitButton.Button.onClick.AddListener(QuitGame);
             }
-
-            SetupSelectionListeners();
         }
 
         private void Start() {
             if (pausePanel != null) pausePanel.SetActive(true);
 
-            if (resumeButton != null && resumeButton.button != null && EventSystem.current != null) {
-                EventSystem.current.SetSelectedGameObject(resumeButton.button.gameObject);
-                SetSelectedButton(0);
+            // Ensure automatic navigation for the pause buttons
+            foreach (var btn in _buttons) {
+                if (btn == null || btn.Button == null) continue;
+                var nav = btn.Button.navigation;
+                nav.mode = Navigation.Mode.Automatic;
+                btn.Button.navigation = nav;
             }
-        }
 
-        private void SetupSelectionListeners() {
-            for (int i = 0; i < _buttons.Length; i++) {
-                if (_buttons[i] == null || _buttons[i].button == null) continue;
-
-                EventTrigger trigger = _buttons[i].button.gameObject.GetComponent<EventTrigger>();
-                if (trigger == null)
-                    trigger = _buttons[i].button.gameObject.AddComponent<EventTrigger>();
-
-                trigger.triggers.Clear();
-
-                EventTrigger.Entry selectEntry = new EventTrigger.Entry();
-                selectEntry.eventID = EventTriggerType.Select;
-                int capturedIndex = i;
-                selectEntry.callback.AddListener((data) => {
-                    SetSelectedButton(capturedIndex);
-                });
-                trigger.triggers.Add(selectEntry);
-            }
-        }
-
-        private void SetSelectedButton(int index) {
-            for (int i = 0; i < _buttons.Length; i++) {
-                if (_buttons[i] != null) {
-                    _buttons[i].SetSelected(i == index);
-                }
+            if (resumeButton != null && resumeButton.Button != null && EventSystem.current != null) {
+                EventSystem.current.SetSelectedGameObject(resumeButton.Button.gameObject);
             }
         }
 
